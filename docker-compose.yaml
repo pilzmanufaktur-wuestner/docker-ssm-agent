@@ -1,0 +1,13 @@
+
+services:
+  ssm-agent:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - ./.data:/var/lib/amazon/ssm:rw
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    environment:
+      - SSM_ACTIVATION_ID=<activation id>
+      - SSM_ACTIVATION_CODE=<activation code>
+      - AWS_REGION=eu-central-1
