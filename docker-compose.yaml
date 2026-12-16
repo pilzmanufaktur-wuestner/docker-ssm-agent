@@ -1,13 +1,14 @@
 
 services:
   ssm-agent:
-    build:
-      context: .
-      dockerfile: Dockerfile
+    image: ghcr.io/pilzmanufaktur-wuestner/docker-ssm-agent:latest
+    restart: unless-stopped
+    user: ${USER_ID:-1000}:${GROUP_ID:-1000}
     volumes:
-      - ./.data:/var/lib/amazon/ssm:rw
+      - ${SSM_DATA_VOLUME:-./.ssm}:/var/lib/amazon/ssm:rw
+      - ${AWS_DATA_VOLUME:-./.aws}:/root/.aws:rw
       - /var/run/docker.sock:/var/run/docker.sock:ro
     environment:
-      - SSM_ACTIVATION_ID=<activation id>
-      - SSM_ACTIVATION_CODE=<activation code>
-      - AWS_REGION=eu-central-1
+      - SSM_ACTIVATION_ID=${SSM_ACTIVATION_ID}
+      - SSM_ACTIVATION_CODE=${SSM_ACTIVATION_CODE}
+      - AWS_REGION=${AWS_REGION:-eu-central-1}
